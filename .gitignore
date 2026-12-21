@@ -1,0 +1,6 @@
+out/
+out-run1/
+out-run2/
+.DS_Store
+Thumbs.db
+*.log

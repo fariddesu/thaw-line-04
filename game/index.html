@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THAW LINE 04 — Steal Heater Fuses to Break 3 Locks · 10 Clues · 1 Room</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="game-shell" role="application" aria-label="THAW LINE 04 Escape Room">
+    <header id="hud-bar" class="hud-bar">
+      <div class="hud-brand">
+        <span class="brand-badge">BAY 04</span>
+        <div class="brand-copy">
+          <h1 class="brand-title">THAW LINE 04</h1>
+          <p class="brand-sub">PULL HEATER FUSES TO BREAK 3 LOCKS · FREEZE AT -20°C</p>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div id="hud-temp-box" class="metric-pill temp-pill" title="Room temperature. Frost-ink clues appear at or below -10°C; freeze-out at -20°C.">
+          <span class="metric-label">TEMP</span>
+          <strong id="hud-temp-value" class="metric-value">-04°C</strong>
+        </div>
+
+        <div id="hud-fuses-box" class="metric-pill fuse-pill" title="3 live fuse cells shared across Heater, UV Lamp, Valve Servo, and Override Keypad (Press B)">
+          <span class="metric-label">FUSES (3)</span>
+          <strong id="hud-fuses-value" class="metric-value">2 HTR · 1 UV · 0 PAD</strong>
+        </div>
+
+        <div id="hud-locks-box" class="metric-pill lock-pill" title="Exit door security locks unlocked">
+          <span class="metric-label">LOCKS</span>
+          <strong id="hud-locks-value" class="metric-value">0/3</strong>
+        </div>
+
+        <div id="hud-clues-box" class="metric-pill clue-pill" title="Hidden clues discovered in Bay 04">
+          <span class="metric-label">CLUES</span>
+          <strong id="hud-clues-value" class="metric-value">0/10</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-breaker" class="hud-btn breaker-btn" type="button" title="Open 3-Fuse Breaker Box [B]">FUSES [B]</button>
+        <button id="btn-hint" class="hud-btn hint-btn" type="button" disabled title="Intercom hint unlocks only after 45s stalled [H]">HINT</button>
+        <button id="btn-mute" class="hud-btn mute-btn" type="button" title="Toggle Audio [N]">SFX ON</button>
+      </div>
+    </header>
+
+    <main id="stage-wrap" class="stage-wrap">
+      <canvas id="room-canvas" width="1280" height="610" tabindex="0" aria-label="Blast-Chiller Bay 04 single-room view"></canvas>
+      <div id="status-toast" class="status-toast" role="status" aria-live="polite">
+        Door sealed from outside. Inspect the bay, route your 3 fuses, and unlock all 3 locks before -20°C.
+      </div>
+      <div id="overlay-layer" class="overlay-layer hidden" role="dialog" aria-modal="true" aria-label="Puzzle Station"></div>
+      <div id="end-banner" class="end-banner hidden" role="alertdialog" aria-modal="true"></div>
+    </main>
+
+    <footer id="inventory-bar" class="inventory-bar" aria-label="Found Items Inventory">
+      <div class="inv-header">
+        <span class="inv-title">INVENTORY</span>
+        <span class="inv-keys">KEYS 1–6 · B FUSES · V DIAL · K KEYPAD · ESC</span>
+      </div>
+      <div id="inventory-slots" class="inventory-slots"></div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
